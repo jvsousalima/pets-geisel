@@ -16,6 +16,11 @@ Pets Geisel is a responsive web application built for a local veterinary clinic 
 - Clean, welcoming UI built with Tailwind CSS v4 and Lucide icons
 - Fast linting and bundling with Oxlint and Vite
 
+
+## Visual Preview
+
+![Hero Preview](src/assets/hero.png)
+
 ## Setup & Usage
 
 ```bash
