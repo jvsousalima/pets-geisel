@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-cream: #FAF9F6;
+  --color-teal-clinic: #0F5C54;
+  --color-teal-clinic-dark: #0A423C;
+  --color-terracotta: #E07A3F;
+  --color-terracotta-dark: #C6652E;
+  --color-graphite: #1C2526;
+  --color-slate-muted: #526063;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: var(--color-graphite);
+    background-color: var(--color-cream);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* Accessible focus indicator */
+:focus-visible {
+  outline: 3px solid #0F5C54;
+  outline-offset: 2px;
+}
+
+/* Accessible form controls & post-interaction validation */
+.triage-input {
+  font: inherit;
+  font-size: max(1rem, 1em);
+  min-height: 48px;
+}
+
+.triage-input:is(:user-invalid, .user-invalid-fallback) {
+  border-color: #C53030;
+  background-color: #FFF5F5;
+}
+
+.triage-input:is(:user-invalid, .user-invalid-fallback) + .field-error-msg {
+  display: flex;
+}
+
+.field-error-msg {
+  display: none;
+}
+
+/* Visually hidden utility keeping content in accessibility tree */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
